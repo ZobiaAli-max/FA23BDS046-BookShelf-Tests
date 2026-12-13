@@ -7,7 +7,7 @@ class BookShelfTest {
  void add(String t,String a,String g){driver.findElement(By.id("title")).sendKeys(t);driver.findElement(By.id("author")).sendKeys(a);new Select(driver.findElement(By.id("genre"))).selectByVisibleText(g);driver.findElement(By.id("add-btn")).click();}
  WebElement row(String t){return driver.findElement(By.xpath("//tr[td[@class='book-title' and normalize-space()='"+t+"'] ]"));} String cell(String t,String c){return row(t).findElement(By.className(c)).getText();} int count(){return Integer.parseInt(driver.findElement(By.id("book-count")).getText());} void search(String s){driver.findElement(By.id("search")).sendKeys(s);driver.findElement(By.id("search-btn")).click();}
  @Test void pageTitleIsCorrect(){assertEquals("BookShelf",driver.getTitle());}
- @Test void headingShowsStudentName(){assertTrue(driver.findElement(By.id("app-heading")).getText().contains("Zobia Akbar"));}
+ @Test void headingShowsStudentName(){String heading=driver.findElement(By.id("app-heading")).getText();assertTrue(heading.contains("Zobia Akbar"));assertTrue(heading.contains("FA23-BDS-046"));}
  @Test void addFormElementsArePresent(){assertTrue(driver.findElement(By.id("title")).isDisplayed());assertTrue(driver.findElement(By.id("author")).isDisplayed());assertTrue(driver.findElement(By.id("genre")).isDisplayed());assertTrue(driver.findElement(By.id("add-btn")).isDisplayed());}
  @Test void addValidBookAppearsInList(){String t=uniq("Book");add(t,"Some Author","Fiction");assertTrue(row(t).isDisplayed());}
  @Test void successMessageAfterAdd(){add(uniq("Msg"),"Author","Other");assertTrue(driver.findElement(By.id("success-msg")).getText().contains("Book added successfully"));}
