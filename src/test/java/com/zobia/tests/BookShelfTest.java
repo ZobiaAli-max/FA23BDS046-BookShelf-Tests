@@ -17,7 +17,7 @@ class BookShelfTest {
  @Test void genreIsSaved(){String t=uniq("Genre");add(t,"Carl Sagan","Science");assertEquals("Science",cell(t,"book-genre"));}
  @Test void newBookStartsAsUnread(){String t=uniq("Unread");add(t,"x","Other");assertEquals("Unread",cell(t,"book-status"));}
  @Test void markReadChangesStatus(){String t=uniq("Read");add(t,"x","Other");row(t).findElement(By.className("read-btn")).click();assertEquals("Read",cell(t,"book-status"));}
- @Test void deleteRemovesBook(){String t=uniq("Del");add(t,"x","Other");row(t).findElement(By.className("delete-btn")).click();assertFalse(driver.getPageSource().contains(t));}
+ @Test void deleteRemovesBook(){String t=uniq("Del");add(t,"x","Other");row(t).findElement(By.className("delete-btn")).click();new org.openqa.selenium.support.ui.WebDriverWait(driver,Duration.ofSeconds(5)).until(d -> d.findElements(By.xpath("//tr[td[@class='book-title' and normalize-space()='"+t+"'] ]")).isEmpty());assertFalse(driver.getPageSource().contains(t));}
  @Test void searchFindsMatchingBook(){String k=uniq("Alpha"),o=uniq("Beta");add(k,"x","Other");add(o,"x","Other");search(k);assertTrue(row(k).isDisplayed());assertFalse(driver.getPageSource().contains(o));}
  @Test void searchWithNoMatchShowsMessage(){search("zzz-no-such-book-xyz");assertEquals("No books found",driver.findElement(By.id("no-books")).getText());}
  @Test void bookCountIncreasesAfterAdd(){int b=count();add(uniq("Count"),"x","Other");assertEquals(b+1,count());}
